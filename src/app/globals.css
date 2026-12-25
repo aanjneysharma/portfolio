@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050507;
+  --color-bg-elevated: #0b0b0e;
+  --color-surface: #0e0e12;
+  --color-surface-hover: #141419;
+  --color-border: #222228;
+  --color-border-strong: #3a3a44;
+  --color-fg: #f4f4f6;
+  --color-muted: #9a9aa4;
+  --color-subtle: #686872;
+  --color-accent: #e4e4e7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+/* Monospace HUD utility */
+.font-mono-hud {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean flat bordered card (no backdrop-filter, 6px radius) */
+.hud-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hud-card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom blurred-dot cursor mode (desktop fine pointers only) */
+@media (pointer: fine) and (min-width: 768px) {
+  html.custom-dot-cursor,
+  html.custom-dot-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Clean monochrome animated shiny heading + micro-glitch */
+@keyframes shine-sweep {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+.shiny-heading {
+  background: linear-gradient(
+    110deg,
+    #8e8e98 0%,
+    #f4f4f6 38%,
+    #ffffff 50%,
+    #f4f4f6 62%,
+    #8e8e98 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine-sweep 5.5s linear infinite;
+}
+
+@keyframes glitch-shift-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  20% { transform: translate(-2px, 1px); opacity: 0.7; }
+  40% { transform: translate(2px, -1px); opacity: 0.55; }
+  60% { transform: translate(-1px, 0); opacity: 0.65; }
+  80% { transform: translate(1px, 1px); opacity: 0.3; }
+}
+
+@keyframes glitch-shift-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25% { transform: translate(2px, -1px); opacity: 0.6; }
+  50% { transform: translate(-2px, 1px); opacity: 0.5; }
+  75% { transform: translate(1px, 0); opacity: 0.35; }
+}
+
+.glitch-layer-1 {
+  animation: glitch-shift-1 0.38s steps(2, end) forwards;
+}
+
+.glitch-layer-2 {
+  animation: glitch-shift-2 0.38s steps(2, end) forwards;
+}
+
+/* Monochrome button ripple */
+@keyframes btn-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: btn-ripple 0.65s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-heading {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: var(--color-fg);
+    color: var(--color-fg);
+  }
+  .glitch-layer-1,
+  .glitch-layer-2,
+  .ripple-wave {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Clean monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
