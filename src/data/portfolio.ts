@@ -87,7 +87,7 @@ export const education: EducationItem[] = [
     degree: "B.Tech in Computer Science & Engineering",
     institution: "Jaipur Engineering College and Research Centre (JECRC)",
     location: "Jaipur, Rajasthan",
-    period: "2026 – 2028",
+    period: "2025 – 2028",
     highlight: "Currently pursuing Bachelor's degree with focus on software development and core CS.",
     status: "current",
   },
