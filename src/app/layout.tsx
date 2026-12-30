@@ -18,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aanjneysharma.vercel.app"),
   title: `${profile.name} — BTech CSE Portfolio`,
   description: profile.seoDescription,
   keywords: [
@@ -52,7 +53,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
-    url: "https://github.com/aanjneysharma",
+    url: "https://aanjneysharma.vercel.app",
     sameAs: [profile.socials.linkedin, profile.socials.github],
     address: {
       "@type": "PostalAddress",
