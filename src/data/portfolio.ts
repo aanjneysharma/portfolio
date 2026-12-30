@@ -152,6 +152,24 @@ export const experience: ExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
   {
+    id: "telecrm-web-app",
+    title: "TeleCRM — Sales & Calling CRM Web Application",
+    subtitle: "Internship Project · Full-Stack Frontend & REST API Integration",
+    date: "May – July 2026",
+    status: "Internship Project",
+    venue: "JLD Software Solutions LLP, Jaipur",
+    description:
+      "Worked on a multi-tenant TeleCRM web application designed to help sales teams manage leads, calling campaigns, pipelines, and agent performance—featuring authenticated dashboards, Excel lead imports, reporting views, and a dedicated agent dialer workspace.",
+    highlights: [
+      "Built and worked on an authenticated dashboard (NextAuth) featuring Call Overview metrics, connected-call percentages, date-range filters, and Leads by Stage tracking.",
+      "Contributed to Pipelines & Campaign modules including campaign CRUD modals, multi-filter search, lead editing, timelines, call logs, and bulk Excel upload with dynamic column mapping.",
+      "Structured multi-page workflows for Agent Dialer (My Campaigns, My Leads, Walk-In Leads), Reports (Call & Login reports), Templates, and Settings (custom contact properties, lead priority, user management).",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NextAuth", "REST API"],
+    companionNote:
+      "Built during internship at JLD Software Solutions LLP. Source code and live deployment are private to the organization.",
+  },
+  {
     id: "arduino-alert-system",
     title: "Arduino-Based Alert System for Prevention of Unavoidable Situations",
     subtitle: "Hardware + Companion Web Application",
@@ -174,7 +192,7 @@ export const projects: ProjectItem[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: "Frontend",
-    items: ["HTML5", "CSS3", "Bootstrap", "React"],
+    items: ["HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "React", "Next.js", "TypeScript"],
   },
   {
     category: "Backend & Languages",
