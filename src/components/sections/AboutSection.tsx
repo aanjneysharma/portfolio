@@ -77,7 +77,7 @@ export default function AboutSection() {
                     Current Degree
                   </p>
                   <p className="text-sm text-[var(--color-fg)] mt-0.5">
-                    B.Tech CSE · JECRC Jaipur (2026–2028)
+                    B.Tech CSE · JECRC Jaipur (2025–2028)
                   </p>
                 </div>
               </div>
